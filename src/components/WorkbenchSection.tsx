@@ -32,7 +32,7 @@ export const WorkbenchSection: React.FC = () => {
               }`}
             >
               <Dna className="h-3.5 w-3.5" />
-              <span>Eleuthia (ESM-2)</span>
+              <span>Eleuthia-v3 (ESM-2)</span>
             </button>
 
             <button

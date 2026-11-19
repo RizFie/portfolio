@@ -4,7 +4,7 @@ export const PERSONAL_INFO = {
   name: "Mohamad Hariz Rafie Bin Abd Rahim",
   preferredName: "Hariz Rafie",
   title: "AI & Machine Learning Engineer",
-  tagline: "Fine-tuning Protein Language Models (ESM-2), Architecting Local-First Agentic LLMs, and Deploying Edge Predictive Telemetry.",
+  tagline: "Fine-tuning Protein Language Models (ESM-2 / Eleuthia-v3: 0.931 AUC), Architecting Local-First Agentic LLMs, and Deploying Edge Predictive Telemetry.",
   location: "Raub, Pahang / Kuala Lumpur, Malaysia",
   internshipWindow: "15 March 2027 – 18 June 2027",
   internshipStatus: "Actively Seeking AI/ML Engineering Internship (2027)",
@@ -32,32 +32,33 @@ export const PERSONAL_INFO = {
 export const PROJECTS: Project[] = [
   {
     id: "eleuthia",
-    title: "Eleuthia",
-    subtitle: "Predictive Classification of Amino Acid Sequence Mutations in High Impact Cancer Genes Using ESM-2 Transformer",
+    title: "Eleuthia-v3",
+    subtitle: "State-of-the-Art Amino Acid Mutation Pathogenicity Prediction via Explicit Substitution Inductive Bias & ESM-2 Transformer",
     category: "Bioinformatics & DL",
-    status: "Final Year Project (Active Research)",
+    status: "Final Year Project | Published on Hugging Face",
     timeline: "March 2026 – March 2027",
-    context: "Final Year Project | Universiti Teknologi MARA",
-    problem: "Missense mutations in high-impact oncogenes (TP53, BRCA1, EGFR) can drastically alter protein stability and function. Traditional biochemical assay benchmarking is expensive and slow, requiring deep learning architectures to score variant pathogenicity straight from primary amino acid sequence data.",
+    context: "Final Year Project | UiTM Kedah | Published: RizFie/Eleuthia-v3",
+    problem: "Accurately classifying cancer missense mutations from sequence data alone. In early iterations (v1), the model only received mutated sequence without knowing which residue mutated (71.2% accuracy). In v2, feeding two 500-residue windows (wild-type and mutant) failed (70.3% accuracy, 0.744 AUC) because ESM-2's rotary embeddings (RoPE) lack segment embeddings, forcing a 35M model to match residues 500 tokens apart across a single separator.",
     architecture: [
-      "Fine-tuned Meta ESM-2 (Evolutionary Scale Modeling) 650M-parameter protein language model in PyTorch on targeted gene loci.",
-      "Engineered tokenization pipelines extracting per-residue embeddings and mean-pooled whole-sequence representations.",
-      "Architected custom classification head with layer normalization and dropout to prevent overfitting on unbalanced mutation catalogs.",
-      "Developed an oncologist-facing web platform for real-time variant scoring, structural visualization, and comparative pathogenicity prediction."
+      "Engineered Eleuthia-v3 input formulation: `<cls> [wt_aa] [mut_aa] <eos> [500-residue mutant window] <eos>`, passing the exact substitution pair directly as an explicit inductive bias alongside the surrounding 500-residue context window.",
+      "Trained Meta ESM-2 35M backbone (facebook/esm2_t12_35M_UR50D, 12 layers) with AutoModelForSequenceClassification on first token (<cls>) using PyTorch FP16 and Focal Loss (alpha=0.25, gamma=2.0).",
+      "Rigorous data cleaning: curated 11,454 raw variants from EBI Proteins API, filtered 2,940 stop codons (*), resolved duplicate variants/conflicting labels, and matched wild-types to UniProt to yield 8,340 clean rows.",
+      "Empirical benchmark on 2,107 identical clean test rows: achieved 86.6% accuracy, 0.931 ROC-AUC, 0.857 Macro F1, and 0.715 MCC, dramatically outperforming v1 (71.2% acc, 0.783 AUC) and v2 (70.3% acc, 0.744 AUC).",
+      "Control validation against extreme substitution lookups: outperformed pure memorization baselines by +10.4% accuracy on non-extreme variants, proving true utilization of biological sequence context."
     ],
     keyDecisions: [
-      "Why ESM-2 over standard BERT/ESM-1b: ESM-2's rotary position embeddings (RoPE) and deeper attention heads preserve long-range residue contact interactions critical for allosteric cancer mutations.",
-      "Classification Head vs Pure Zero-Shot Likelihood: Fine-tuning a downstream MLP head on curated ClinVar cancer variants yielded superior calibration over pure masked-language-model log-odds."
+      "v1 to v2 Failure Analysis: Feeding two 500-residue windows (v2) forced the 35M model to match residues 500 tokens apart. Without segment embeddings in ESM-2, the model degraded from 0.783 to 0.744 AUC.",
+      "v2 to v3 Breakthrough: Decoupling substitution letters into a 2-token prefix (<cls> WT MUT <eos>) while keeping a centered 500-residue mutant window halved input length to ~505 tokens and skyrocketed AUC from 0.744 to 0.931.",
+      "Focal Loss over Standard Cross-Entropy: Focal loss (gamma=2.0, alpha=0.25) focused training gradient dynamics on hard-to-classify borderline benign/pathogenic variants, improving Macro F1 to 0.857."
     ],
     metrics: [
-      { label: "Core Model", value: "Meta ESM-2", detail: "650M Transformer" },
-      { label: "Pipeline", value: "PyTorch", detail: "Mixed Precision FP16" },
-      { label: "Target Domain", value: "Oncogenes", detail: "TP53, BRCA1, EGFR" },
-      { label: "Deliverable", value: "Clinical Web App", detail: "Oncologist UI" }
+      { label: "ROC-AUC", value: "0.931", detail: "vs 0.783 v1, 0.744 v2" },
+      { label: "Test Accuracy", value: "86.6%", detail: "2,107 clean test rows" },
+      { label: "Macro F1 / MCC", value: "0.857 / 0.715", detail: "Balanced Acc: 85.9%" },
+      { label: "Model Architecture", value: "ESM-2 35M", detail: "facebook/esm2_t12_35M" }
     ],
-    tags: ["PyTorch", "Meta ESM-2", "Bioinformatics", "Transformers", "Protein Language Models", "Sequence Tokenization", "Next.js"],
-    isPrivate: true,
-    privateReason: "Source code withheld per university IP policy; full architecture walk-through and live demo available on request.",
+    tags: ["PyTorch", "Meta ESM-2", "Eleuthia-v3", "Bioinformatics", "Transformers", "Focal Loss", "Hugging Face", "Sequence Modeling"],
+    githubUrl: "https://huggingface.co/RizFie/Eleuthia-v3",
     demoAvailable: true,
     featured: true
   },
@@ -292,7 +293,7 @@ export const SKILL_CATEGORIES = [
     description: "Deep learning pipelines, model fine-tuning, sequence modeling, and agentic workflows.",
     skills: [
       "PyTorch",
-      "Protein Language Models (Meta ESM-2)",
+      "Protein Language Models (Meta ESM-2 / Eleuthia-v3)",
       "Evolutionary & Genetic Algorithms",
       "NLP & Sentiment Analysis",
       "Local LLM Inference (Qwen3 GGUF / Ollama)",

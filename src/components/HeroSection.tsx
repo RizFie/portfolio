@@ -161,26 +161,29 @@ export const HeroSection: React.FC = () => {
                 {activePreview === 'bio' && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-slate-400 text-[11px]">
-                      <span>Model: <strong className="text-slate-200 font-bold">Meta ESM-2 650M</strong></span>
-                      <span className="text-sky-400">PyTorch FP16</span>
+                      <span>Model: <strong className="text-slate-200 font-bold">Eleuthia-v3 (ESM-2 35M)</strong></span>
+                      <span className="text-sky-400">AUC: 0.931 • Acc: 86.6%</span>
                     </div>
 
                     <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800/90 text-slate-300 space-y-2">
-                      <div className="text-[11px] text-slate-400">Target Mutation:</div>
+                      <div className="text-[11px] text-slate-400 flex justify-between">
+                        <span>Input Format:</span>
+                        <span className="text-sky-400 font-mono text-[10px]">&lt;cls&gt; wt mut &lt;eos&gt; [500 win] &lt;eos&gt;</span>
+                      </div>
                       <div className="flex items-center justify-between font-bold text-slate-100">
-                        <span>TP53 : Codon 273 (Arg → His)</span>
+                        <span>TP53 : Codon 175 (R → C)</span>
                         <span className="px-2 py-0.5 rounded bg-red-950/80 border border-red-800/60 text-red-300 text-[10px]">
-                          PATHOGENIC (94.2%)
+                          PATHOGENIC (95.4%)
                         </span>
                       </div>
                       <div className="text-[11px] text-slate-400 pt-1 border-t border-slate-800/60 flex justify-between">
-                        <span>ΔLLR: <strong className="text-slate-200">-8.42</strong></span>
-                        <span>Embedding Cosine Dist: <strong className="text-slate-200">0.418</strong></span>
+                        <span>Focal Loss: <strong className="text-slate-200">α=0.25, γ=2.0</strong></span>
+                        <span>MCC: <strong className="text-emerald-400">0.7150</strong></span>
                       </div>
                     </div>
 
                     <p className="text-[11px] text-slate-400 leading-relaxed font-sans">
-                      Abolishes sequence-specific DNA binding in tumor suppressor TP53. Fine-tuned classification head benchmarks with high concordance against ClinVar.
+                      Eleuthia-v3 explicit substitution inductive bias surges test accuracy from 71.2% (v1) and 70.3% (v2) to 86.6% across 2,107 clean test rows.
                     </p>
                   </div>
                 )}

@@ -12,9 +12,11 @@ A bespoke, high-craft portfolio designed specifically for **AI Engineering & Mac
 
 ## 🔬 Core Showcase & Interactive Workbenches
 
-1. **Eleuthia Model Workbench (Meta ESM-2 650M Transformer)**
-   - Interactive variant pathogenicity predictor for oncogenic missense mutations (`TP53`, `BRCA1`, `EGFR`).
-   - Visualizes primary sequence locus tokenization, transformer attention head weights, ESM-2 log-odds ($\Delta\text{LLR}$), and embedding cosine distances against ClinVar benchmarks.
+1. **Eleuthia-v3 Model Workbench (Meta ESM-2 35M Transformer — Published: [RizFie/Eleuthia-v3](https://huggingface.co/RizFie/Eleuthia-v3))**
+   - Breakthrough variant pathogenicity prediction architecture using an explicit substitution inductive bias (`<cls> wt_aa mut_aa <eos> [500-residue mutant window] <eos>`).
+   - Achieves **86.6% test accuracy**, **0.931 ROC-AUC**, **0.857 Macro F1**, and **0.715 MCC** on 2,107 clean test rows, dramatically outperforming v1 (71.2% acc, 0.783 AUC) and v2 (70.3% acc, 0.744 AUC).
+   - Validated against non-extreme substitution controls (+10.4% over memorization lookups), proving deep local 3D/sequence context utilization.
+   - Interactive workbench with live variant selection (`TP53 R175C`, `BRCA2 K1492E`, `BRCA2 I3412V`, `EGFR L858R`), token layout visualization, and empirical v1/v2/v3 benchmark comparison.
 
 2. **Athena Local Agent Runtime Simulator (Qwen3 4B via Ollama)**
    - Step-by-step trace of a local-first autonomous research agent running on a CPU-only 16 GB RAM laptop with zero cloud APIs.

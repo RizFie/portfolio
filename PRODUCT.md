@@ -26,7 +26,7 @@ A high-craft, deeply credible technical portfolio for Mohamad Hariz Rafie (Hariz
 
 ## Key Proof Points & Projects
 
-1. **Eleuthia**: Predictive Classification of Amino Acid Sequence Mutations in High Impact Cancer Genes using Meta's ESM-2 Protein Language Model (PyTorch fine-tuning, sequence tokenization pipelines, custom classification heads, web system for oncologists).
+1. **Eleuthia-v3**: Predictive Classification of Amino Acid Sequence Mutations in High Impact Cancer Genes using Meta's ESM-2 Transformer (`facebook/esm2_t12_35M_UR50D`, 35M parameters). Engineered the v3 dual-segment input representation (`<cls> wt_aa mut_aa <eos> [500-residue mutant window] <eos>`), surging test accuracy from 71.2% (v1) and 70.3% (v2) to **86.6%** and ROC-AUC from 0.744 to **0.931** (MCC: 0.715, Macro F1: 0.857) on 2,107 clean test variants. Published on Hugging Face (`RizFie/Eleuthia-v3`).
 2. **Athena**: Local-First Autonomous Research Agent (Python, Qwen3-4B via Ollama on CPU-only 16GB RAM laptop, zero cloud APIs, dynamic schema tool routing, RAG keyword-window context budget trimming to fixed character limits).
 3. **NyahMuk**: Prevent and Predict Mosquito Breeding Sites (Sime Darby Property Township of Tomorrow Hackathon 2026; YOLO CV detections + FastAPI backend + Next.js interactive spatial risk map and 7-day forecast).
 4. **Smart Aeration System**: Predictive Edge IoT & Cloud Telemetry (ESP32, rolling-window linear regression for short-term thermal forecasting, proactive pump relay activation before critical threshold crossings, Firebase Realtime DB, Next.js live monitoring dashboard).
