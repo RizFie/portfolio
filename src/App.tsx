@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Project } from './types';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { WorkbenchSection } from './components/WorkbenchSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsMatrix } from './components/SkillsMatrix';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -22,9 +21,6 @@ export function App() {
       <main className="flex-1">
         {/* Hero Section: Candidate Thesis, Credentials, First-Viewport Telemetry */}
         <HeroSection />
-
-        {/* Live Interactive Systems Workbenches */}
-        <WorkbenchSection />
 
         {/* Deep Dive Case Studies & Projects */}
         <ProjectsSection onSelectProject={setSelectedProject} />
