@@ -15,10 +15,10 @@ export const Footer: React.FC = () => {
             <div className="font-semibold text-slate-200">
               {PERSONAL_INFO.name}
             </div>
-            <div className="font-mono text-slate-500">
+            <div className="text-slate-400 font-medium">
               Intelligent Systems Engineering • UiTM Kedah (CGPA: 3.86)
             </div>
-            <div className="text-[11px] text-slate-500">
+            <div className="text-xs text-slate-500">
               Available for AI / ML Engineer Internship: 15 March 2027 – 18 June 2027
             </div>
           </div>
