@@ -60,7 +60,9 @@ export const PROJECTS: Project[] = [
     tags: ["PyTorch", "Meta ESM-2", "Eleuthia-v3", "Bioinformatics", "Transformers", "Focal Loss", "Hugging Face", "Sequence Modeling"],
     githubUrl: "https://huggingface.co/RizFie/Eleuthia-v3",
     demoAvailable: true,
-    featured: true
+    featured: true,
+    isPrivate: true,
+    privateReason: "Model training notebooks and system programming are withold as Final Year Project are confidential. However, model are available in HuggingFace."
   },
   {
     id: "athena",
@@ -88,8 +90,8 @@ export const PROJECTS: Project[] = [
       { label: "API Cost", value: "$0.00", detail: "100% Local Inference" }
     ],
     tags: ["Python", "Ollama", "Qwen3", "Local LLMs", "Tool Routing", "JSON Schema", "curl_cffi", "SQLite"],
-    githubUrl: "https://github.com/RizFie",
-    featured: true
+    githubUrl: "https://github.com/RizFie/ATHENA",
+    featured: false
   },
   {
     id: "nyahmuk",
@@ -102,7 +104,7 @@ export const PROJECTS: Project[] = [
     problem: "Urban dengue outbreaks require rapid localized detection of stagnant water and breeding micro-environments before larva maturation cycles conclude (typically 7-10 days).",
     architecture: [
       "Integrated computer vision (YOLO) detection models with a Python FastAPI backend for automated identification of standing water receptacles.",
-      "Architected a responsive Next.js application featuring an interactive GIS risk heatmap, 7-day spatial forecast slider, and geotagged citizen report ingestion.",
+      "Architected a responsive Next.js application featuring an interactive GIS risk heatmap, 7-day spatial forecast slider, and geotagged CCTV snapshot report ingestion.",
       "Designed standardized REST API contracts to synchronize localized grid-cell danger indices based on weather variables and verified camera submissions."
     ],
     keyDecisions: [
@@ -116,8 +118,8 @@ export const PROJECTS: Project[] = [
       { label: "Stack", value: "FastAPI + Next.js", detail: "Interactive GIS" }
     ],
     tags: ["Computer Vision", "YOLO", "FastAPI", "Next.js", "Python", "GIS Mapping", "Predictive Analytics"],
-    githubUrl: "https://github.com/RizFie",
-    featured: true
+    githubUrl: "https://github.com/RizFie/NyahMuk",
+    featured: false
   },
   {
     id: "smart-aeration",
@@ -145,8 +147,8 @@ export const PROJECTS: Project[] = [
       { label: "Telemetry", value: "Firebase RTDB", detail: "Next.js 16 Dashboard" }
     ],
     tags: ["ESP32", "C/C++", "PlatformIO", "Edge ML", "Linear Regression", "Firebase", "Next.js 16", "IoT"],
-    githubUrl: "https://github.com/RizFie",
-    featured: true
+    githubUrl: "https://github.com/RizFie/Smart_Aeration_System",
+    featured: false
   },
   {
     id: "aetherhr",
@@ -185,7 +187,7 @@ export const PROJECTS: Project[] = [
     status: "Academic Engineering Project",
     timeline: "August 2026",
     context: "ISP611 Optimization Algorithms & ISP610 Business Data Analytics",
-    problem: "Complex control parameter tuning (e.g. PID gains) presents non-convex optimization spaces where gradient descent stalls, while customer sentiment analytics requires systematic NLP feature engineering.",
+    problem: "Complex control parameter tuning (e.g. PID gains) presents non-convex optimization spaces where gradient descent stalls, while customer sentiment analytics requires systematic NLP feature engineering. This project card contain two separate GitHub repository, please navigate to https://github.com/RizFie/genetic_algorithm & https://github.com/RizFie/Grab-App-Sentiment-Analysis",
     architecture: [
       "Built a complete Genetic Algorithm from scratch in Python/Jupyter implementing population initialization, roulette wheel / tournament selection, two-point crossover, and adaptive mutation rates.",
       "Engineered an NLP text-mining pipeline on 1,200 Google Play Store Grab app reviews in RapidMiner AI Studio.",
@@ -230,7 +232,8 @@ export const PROJECTS: Project[] = [
       { label: "Data Sink", value: "Airtable Vectors", detail: "Synchronized Store" }
     ],
     tags: ["n8n", "RAG", "OpenAI Embeddings", "WhatsApp API", "Workflow Automation", "Airtable"],
-    featured: false
+    featured: false,
+    githubUrl: "https://github.com/RizFie/n8n-WhatsApp-Enterprise-RAG-AI-Agent"
   }
 ];
 

@@ -13,8 +13,8 @@ export const ProfileImage: React.FC<ProfileImageProps> = ({
   const [imageError, setImageError] = useState(false);
   const [currentShape, setCurrentShape] = useState<'square' | 'circle'>(shape);
 
-  // Checks for profile image in public directory
-  const imageSrc = '/profile.jpg';
+  // Resolve the public asset under both local and GitHub Pages base paths.
+  const imageSrc = new URL('profile.png', document.baseURI).toString();
 
   const isCircle = currentShape === 'circle';
 
@@ -23,7 +23,8 @@ export const ProfileImage: React.FC<ProfileImageProps> = ({
       {/* 1:1 Aspect Ratio Photo Container */}
       <div className="relative group">
         <div
-          className={`relative aspect-square w-36 h-36 sm:w-44 sm:h-44 overflow-hidden border border-slate-700/80 bg-gradient-to-b from-slate-800/80 to-slate-900/90 shadow-xl transition-all duration-300 ${
+          className={`relative aspect-square w-36 h-36 sm:w-44 sm:h-44 overflow-hidden border border-slate-700/80 
+            bg-red-800 shadow-xl transition-all duration-300 ${
             isCircle ? 'rounded-full' : 'rounded-2xl'
           }`}
         >
@@ -49,14 +50,6 @@ export const ProfileImage: React.FC<ProfileImageProps> = ({
             </div>
           )}
 
-          {/* Subtle Hover Hint */}
-          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center p-3 text-center pointer-events-none">
-            <Camera className="h-5 w-5 text-white/90 mb-1" />
-            <span className="text-[10px] text-white/90 font-medium leading-tight">
-              Add your photo as<br />
-              <code className="text-sky-300 font-mono">public/profile.jpg</code>
-            </span>
-          </div>
         </div>
 
         {/* Shape Toggle Pill */}

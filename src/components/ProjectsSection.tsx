@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Project } from '../types';
 import { PROJECTS } from '../data/portfolioData';
 import { ExternalLink, Github, ChevronRight, Lock, ArrowUpRight } from 'lucide-react';
+import { SiHuggingface } from "react-icons/si";
 
 interface ProjectsSectionProps {
   onSelectProject: (project: Project) => void;
@@ -194,7 +195,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                           title={project.githubUrl.includes('huggingface') ? 'View on Hugging Face' : 'View on GitHub'}
                         >
                           {project.githubUrl.includes('huggingface') ? (
-                            <ExternalLink className="h-4 w-4" />
+                            <SiHuggingface className="h-4 w-4" />
                           ) : (
                             <Github className="h-4 w-4" />
                           )}
