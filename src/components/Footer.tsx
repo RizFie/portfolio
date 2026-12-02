@@ -1,5 +1,6 @@
 import React from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { getAssetUrl } from '../utils/assets';
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 
 export const Footer: React.FC = () => {
@@ -8,18 +9,27 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-slate-800/80 bg-[#07090d] py-12 text-slate-400 text-xs">
+    <footer className="relative z-10 border-t border-slate-800/80 bg-[#07090d]/90 backdrop-blur-sm py-12 text-slate-400 text-xs">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center md:text-left">
-            <div className="font-semibold text-slate-200">
-              {PERSONAL_INFO.name}
+          <div className="flex items-center gap-3.5 text-center md:text-left">
+            <div className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 border border-slate-800 shadow-inner">
+              <img
+                src={getAssetUrl('logo-mark.png')}
+                alt="Hariz Rafie Logo"
+                className="h-7 w-7 object-contain"
+              />
             </div>
-            <div className="text-slate-400 font-medium">
-              Intelligent Systems Engineering • UiTM Kedah (CGPA: 3.86)
-            </div>
-            <div className="text-xs text-slate-500">
-              Available for AI / ML Engineer Internship: 15 March 2027 – 18 June 2027
+            <div className="space-y-1">
+              <div className="font-semibold text-slate-200">
+                {PERSONAL_INFO.name}
+              </div>
+              <div className="text-slate-400 font-medium">
+                Intelligent Systems Engineering • UiTM Kedah (CGPA: 3.86)
+              </div>
+              <div className="text-xs text-slate-500">
+                Available for AI / ML Engineer Internship: 15 March 2027 – 18 June 2027
+              </div>
             </div>
           </div>
 
@@ -60,7 +70,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-slate-900/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-600 font-mono">
+        <div className="mt-8 pt-6 border-t border-slate-900/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <div>
             Built with React 19, TypeScript, Tailwind CSS, & Vite. Designed with Impeccable craft standards.
           </div>

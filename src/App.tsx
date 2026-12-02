@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Project } from './types';
+import { Project, LightboxImage } from './types';
 import { Navbar } from './components/Navbar';
+import { AmbientBackground } from './components/AmbientBackground';
 import { HeroSection } from './components/HeroSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsMatrix } from './components/SkillsMatrix';
@@ -8,22 +9,29 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { AcademicsAndContactSection } from './components/AcademicsAndContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
+import { ImageLightbox } from './components/ImageLightbox';
 
 export function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#0a0d12] text-slate-100 flex flex-col font-sans selection:bg-slate-800 selection:text-sky-300">
+    <div className="relative isolate min-h-screen bg-[#0a0d12] text-slate-100 flex flex-col font-sans selection:bg-slate-800 selection:text-sky-300">
+      <AmbientBackground />
+
       {/* Sticky Navigation */}
       <Navbar />
 
       {/* Main Content Area */}
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         {/* Hero Section: Candidate Thesis, Credentials, First-Viewport Telemetry */}
-        <HeroSection />
+        <HeroSection onPreviewImage={setLightboxImage} />
 
         {/* Deep Dive Case Studies & Projects */}
-        <ProjectsSection onSelectProject={setSelectedProject} />
+        <ProjectsSection
+          onSelectProject={setSelectedProject}
+          onPreviewImage={setLightboxImage}
+        />
 
         {/* Technical Competencies Matrix */}
         <SkillsMatrix />
@@ -42,6 +50,14 @@ export function App() {
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+        onPreviewImage={setLightboxImage}
+        disableEscape={Boolean(lightboxImage)}
+      />
+
+      {/* Fullscreen Screenshot Lightbox */}
+      <ImageLightbox
+        image={lightboxImage}
+        onClose={() => setLightboxImage(null)}
       />
     </div>
   );

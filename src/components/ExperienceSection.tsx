@@ -4,7 +4,7 @@ import { Briefcase, Users, CheckCircle2, Calendar, MapPin } from 'lucide-react';
 
 export const ExperienceSection: React.FC = () => {
   return (
-    <section id="experience" className="py-20 md:py-28 border-b border-slate-800/80 bg-[#090c10]">
+    <section id="experience" className="py-20 md:py-28 border-b border-slate-800/80 bg-slate-950/45">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

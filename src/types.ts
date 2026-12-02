@@ -1,3 +1,9 @@
+export interface LightboxImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -12,6 +18,11 @@ export interface Project {
   metrics: { label: string; value: string; detail?: string }[];
   tags: string[];
   githubUrl?: string;
+  extraLinks?: { label: string; url: string }[];
+  image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
+  imageTheme?: 'light' | 'dark';
   isPrivate?: boolean;
   privateReason?: string;
   demoAvailable?: boolean;

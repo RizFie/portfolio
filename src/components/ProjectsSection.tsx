@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
-import { Project } from '../types';
+import { Project, LightboxImage } from '../types';
 import { PROJECTS } from '../data/portfolioData';
-import { ExternalLink, Github, ChevronRight, Lock, ArrowUpRight } from 'lucide-react';
+import { getAssetUrl } from '../utils/assets';
+import { Github, ChevronRight, Lock, Maximize2 } from 'lucide-react';
 import { SiHuggingface } from "react-icons/si";
 
 interface ProjectsSectionProps {
   onSelectProject: (project: Project) => void;
+  onPreviewImage: (img: LightboxImage) => void;
 }
 
-export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProject }) => {
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProject, onPreviewImage }) => {
   const [filter, setFilter] = useState<string>('All');
 
   const categories = [
@@ -64,12 +66,18 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
             return (
               <div
                 key={project.id}
-                className={`rounded-2xl border transition-all duration-300 ${
+                className={`relative overflow-hidden rounded-2xl border transition-all duration-300 ${
                   isFeatured
-                    ? 'border-slate-700/80 bg-[#0d121c] p-8 sm:p-10 shadow-xl hover:border-slate-600'
-                    : 'border-slate-800 bg-[#0c1017] p-8 hover:border-slate-700'
+                    ? 'border-slate-700/80 bg-[#0d121c]/90 backdrop-blur-sm p-8 sm:p-10 shadow-xl hover:border-slate-600'
+                    : 'border-slate-800 bg-[#0c1017]/90 backdrop-blur-sm p-8 hover:border-slate-700'
                 }`}
               >
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent to-transparent ${
+                    isFeatured ? 'via-sky-400/25' : 'via-slate-500/20'
+                  }`}
+                />
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                   
                   {/* Left Column: Context, Problem & Description (7 Cols) */}
@@ -124,9 +132,41 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     </div>
                   </div>
 
-                  {/* Right Column: Key Results & Direct Actions (5 Cols) */}
+                  {/* Right Column: Visual Preview, Key Results & Direct Actions (5 Cols) */}
                   <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6 lg:pl-8 lg:border-l border-slate-800/80">
-                    
+
+                    {project.image && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onPreviewImage({
+                            src: getAssetUrl(project.image!),
+                            alt: project.imageAlt || `${project.title} screenshot`,
+                            caption: project.imageCaption,
+                          })
+                        }
+                        className={`group relative block w-full aspect-[16/8.5] rounded-xl overflow-hidden border border-slate-700/80 text-left focus-visible:outline-2 focus-visible:outline-sky-400 ${
+                          project.imageTheme === 'light' ? 'bg-slate-100' : 'bg-[#0c0c0c]'
+                        }`}
+                        title="Click to inspect full screenshot"
+                      >
+                        <img
+                          src={getAssetUrl(project.image)}
+                          alt={project.imageAlt || `${project.title} screenshot`}
+                          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent px-3.5 py-2.5 flex items-center justify-between gap-2 opacity-90 group-hover:opacity-100 transition-opacity">
+                          <span className="text-[11px] font-medium text-slate-100 truncate">
+                            {project.imageCaption || `${project.title} Preview`}
+                          </span>
+                          <span className="inline-flex items-center gap-1 shrink-0 rounded-md bg-slate-900/90 border border-slate-700 px-2 py-0.5 text-[10px] font-medium text-slate-200">
+                            <Maximize2 className="h-3 w-3 text-sky-400" />
+                            Inspect
+                          </span>
+                        </div>
+                      </button>
+                    )}
+
                     {/* Standout Impact Metric Strip - Clean & Uncluttered */}
                     <div className="space-y-4">
                       <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
@@ -160,6 +200,23 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                           <span className="text-slate-300 font-medium">
                             {project.metrics.slice(2).map(m => `${m.label}: ${m.value}`).join(' • ')}
                           </span>
+                        </div>
+                      )}
+
+                      {project.extraLinks && project.extraLinks.length > 0 && (
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          {project.extraLinks.map((link, idx) => (
+                            <a
+                              key={idx}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 hover:bg-slate-800 hover:border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors"
+                            >
+                              <Github className="h-3.5 w-3.5 text-slate-400" />
+                              <span>{link.label}</span>
+                            </a>
+                          ))}
                         </div>
                       )}
                     </div>

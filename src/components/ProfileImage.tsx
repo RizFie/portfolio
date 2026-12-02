@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Camera, User } from 'lucide-react';
 
 interface ProfileImageProps {
   shape?: 'square' | 'circle';

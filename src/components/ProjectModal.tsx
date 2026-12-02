@@ -1,23 +1,50 @@
-import React from 'react';
-import { Project } from '../types';
-import { X, ExternalLink, Github, Lock, CheckCircle2 } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Project, LightboxImage } from '../types';
+import { getAssetUrl } from '../utils/assets';
+import { X, ExternalLink, Github, Lock, CheckCircle2, Maximize2 } from 'lucide-react';
+import { SiHuggingface } from 'react-icons/si';
 
 interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
+  onPreviewImage?: (img: LightboxImage) => void;
+  disableEscape?: boolean;
 }
 
-export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+export const ProjectModal: React.FC<ProjectModalProps> = ({
+  project,
+  onClose,
+  onPreviewImage,
+  disableEscape = false,
+}) => {
+  useEffect(() => {
+    if (!project || disableEscape) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [project, disableEscape, onClose]);
+
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200">
-      <div 
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${project.title} case study`}
+      onClick={onClose}
+    >
+      <div
         className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-700 bg-[#0d121c] p-6 sm:p-10 text-slate-100 shadow-2xl space-y-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
+          type="button"
           onClick={onClose}
           className="absolute top-6 right-6 h-9 w-9 rounded-xl border border-slate-700 bg-slate-900 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-600 transition-colors"
           aria-label="Close modal"
@@ -48,6 +75,41 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {project.subtitle}
           </p>
         </div>
+
+        {/* Full-Width Project Screenshot */}
+        {project.image && (
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() =>
+                onPreviewImage?.({
+                  src: getAssetUrl(project.image!),
+                  alt: project.imageAlt || `${project.title} screenshot`,
+                  caption: project.imageCaption,
+                })
+              }
+              className={`group relative block w-full rounded-xl overflow-hidden border border-slate-700/80 text-left focus-visible:outline-2 focus-visible:outline-sky-400 ${
+                project.imageTheme === 'light' ? 'bg-slate-100' : 'bg-[#0c0c0c]'
+              }`}
+              title="Click to inspect full resolution"
+            >
+              <img
+                src={getAssetUrl(project.image)}
+                alt={project.imageAlt || `${project.title} screenshot`}
+                className="w-full max-h-80 object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
+              />
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-slate-950/85 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200 backdrop-blur-sm">
+                <Maximize2 className="h-3.5 w-3.5 text-sky-400" />
+                Inspect Full Resolution
+              </span>
+            </button>
+            {project.imageCaption && (
+              <p className="text-xs text-slate-400 px-1">
+                {project.imageCaption}
+              </p>
+            )}
+          </div>
+        )}
 
         {/* Key Benchmark Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-slate-800">
@@ -129,8 +191,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           <div className="text-xs text-slate-400">
             {project.isPrivate ? (
               <span className="flex items-center gap-2 text-amber-400 font-medium">
-                <Lock className="h-4 w-4" />
-                {project.privateReason}
+                <Lock className="h-4 w-4 shrink-0" />
+                <span>{project.privateReason}</span>
               </span>
             ) : (
               <span className="text-slate-400">
@@ -139,7 +201,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {project.extraLinks?.map((link, idx) => (
+              <a
+                key={idx}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-200 hover:text-white hover:border-slate-600 transition-colors"
+              >
+                <Github className="h-4 w-4" />
+                <span>{link.label}</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            ))}
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
@@ -149,6 +224,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               >
                 {project.githubUrl.includes('huggingface') ? (
                   <>
+                    <SiHuggingface className="h-4 w-4 text-amber-300" />
                     <span>Hugging Face</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </>
@@ -162,6 +238,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </a>
             )}
             <button
+              type="button"
               onClick={onClose}
               className="rounded-xl bg-slate-800 hover:bg-slate-700 px-5 py-2 text-xs font-semibold text-slate-200 transition-colors"
             >

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { Github, Linkedin, Mail, FileText, Check, Menu, X, ExternalLink } from 'lucide-react';
+import { getAssetUrl } from '../utils/assets';
+import { Github, Linkedin, Mail, Check, Menu, X } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -18,8 +19,12 @@ export const Navbar: React.FC = () => {
         {/* Left: Identity */}
         <div className="flex items-center gap-3">
           <a href="#" className="flex items-center gap-3 group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 border border-slate-700/80 text-sm font-bold text-sky-400 group-hover:border-sky-500/50 transition-colors shadow-inner">
-              HR
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 border border-slate-700/80 group-hover:border-sky-500/50 transition-colors shadow-inner overflow-hidden">
+              <img
+                src={getAssetUrl('logo-mark.png')}
+                alt="Hariz Rafie Logo"
+                className="h-7 w-7 object-contain transition-transform duration-200 group-hover:scale-105"
+              />
             </div>
             <div>
               <div className="font-bold text-sm text-slate-100 group-hover:text-sky-300 transition-colors">

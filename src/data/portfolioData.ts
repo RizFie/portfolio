@@ -59,10 +59,14 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["PyTorch", "Meta ESM-2", "Eleuthia-v3", "Bioinformatics", "Transformers", "Focal Loss", "Hugging Face", "Sequence Modeling"],
     githubUrl: "https://huggingface.co/RizFie/Eleuthia-v3",
+    image: "eleuthia.png",
+    imageAlt: "Eleuthia-v3 clinical web interface displaying amino acid sequence input and pathogenic classification output",
+    imageCaption: "Eleuthia-v3 Clinical Web Interface — Sub-second variant pathogenicity inference",
+    imageTheme: "light",
     demoAvailable: true,
     featured: true,
     isPrivate: true,
-    privateReason: "Model training notebooks and system programming are withold as Final Year Project are confidential. However, model are available in HuggingFace."
+    privateReason: "Model training notebooks and system source code are withheld per Final Year Project confidentiality policy. However, the trained model is publicly available on Hugging Face."
   },
   {
     id: "athena",
@@ -91,6 +95,10 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["Python", "Ollama", "Qwen3", "Local LLMs", "Tool Routing", "JSON Schema", "curl_cffi", "SQLite"],
     githubUrl: "https://github.com/RizFie/ATHENA",
+    image: "athena.png",
+    imageAlt: "Athena local-first autonomous research agent running in Command Prompt showing thought trace and tool routing",
+    imageCaption: "Athena CLI Runtime — Autonomous local Qwen3 thought & tool-routing trace",
+    imageTheme: "dark",
     featured: false
   },
   {
@@ -119,6 +127,10 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["Computer Vision", "YOLO", "FastAPI", "Next.js", "Python", "GIS Mapping", "Predictive Analytics"],
     githubUrl: "https://github.com/RizFie/NyahMuk",
+    image: "NyahMuk.png",
+    imageAlt: "NyahMuk: Predict and Prevent Mosquito Outbreak system dashboard",
+    imageCaption: "NyahMuk running as a web system",
+    imageTheme: "dark",
     featured: false
   },
   {
@@ -187,7 +199,7 @@ export const PROJECTS: Project[] = [
     status: "Academic Engineering Project",
     timeline: "August 2026",
     context: "ISP611 Optimization Algorithms & ISP610 Business Data Analytics",
-    problem: "Complex control parameter tuning (e.g. PID gains) presents non-convex optimization spaces where gradient descent stalls, while customer sentiment analytics requires systematic NLP feature engineering. This project card contain two separate GitHub repository, please navigate to https://github.com/RizFie/genetic_algorithm & https://github.com/RizFie/Grab-App-Sentiment-Analysis",
+    problem: "Complex control parameter tuning (e.g. PID gains) presents non-convex optimization spaces where gradient descent stalls, while customer sentiment analytics requires systematic NLP feature engineering.",
     architecture: [
       "Built a complete Genetic Algorithm from scratch in Python/Jupyter implementing population initialization, roulette wheel / tournament selection, two-point crossover, and adaptive mutation rates.",
       "Engineered an NLP text-mining pipeline on 1,200 Google Play Store Grab app reviews in RapidMiner AI Studio.",
@@ -204,7 +216,10 @@ export const PROJECTS: Project[] = [
       { label: "Tools", value: "Python + RapidMiner", detail: "Scikit-learn" }
     ],
     tags: ["Python", "Genetic Algorithms", "Evolutionary Computing", "NLP", "RapidMiner", "SVM", "Random Forest"],
-    githubUrl: "https://github.com/RizFie",
+    extraLinks: [
+      { label: "Genetic Algorithm Repo", url: "https://github.com/RizFie/genetic_algorithm" },
+      { label: "Grab NLP Sentiment Repo", url: "https://github.com/RizFie/Grab-App-Sentiment-Analysis" }
+    ],
     featured: false
   },
   {
