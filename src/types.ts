@@ -39,10 +39,19 @@ export interface Experience {
   technologies: string[];
 }
 
+export interface LeadershipPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+  objectPosition?: string;
+}
+
 export interface LeadershipItem {
   title: string;
   organization: string;
   period: string;
   description: string;
   highlights: string[];
+  photos?: LeadershipPhoto[];
+  featured?: boolean;
 }

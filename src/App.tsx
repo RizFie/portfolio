@@ -37,7 +37,7 @@ export function App() {
         <SkillsMatrix />
 
         {/* Industry Experience & Leadership */}
-        <ExperienceSection />
+        <ExperienceSection onPreviewImage={setLightboxImage} />
 
         {/* Academic Record & Recruiter Fast-Track Contact */}
         <AcademicsAndContactSection />

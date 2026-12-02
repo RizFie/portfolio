@@ -274,7 +274,22 @@ export const LEADERSHIP: LeadershipItem[] = [
     title: "Project Leader — SULAM: MAIN 2.0 Kedah Digital Festival 2026",
     organization: "UiTM Kedah in collaboration with Penang Science Cluster (PSC)",
     period: "Apr 2026 – Sep 2026",
+    featured: true,
     description: "Directed cross-functional student committees (Protocol, Treasury, Sponsorship & Publicity) to execute a flagship regional technology festival at UiTM Kedah.",
+    photos: [
+      {
+        src: "sulam_1.jpg",
+        alt: "Full hall group photo with VIPs, participants, and exhibitors at SULAM: MAIN 2.0 Kedah Digital Festival 2026",
+        caption: "State-level turnout — Kedah Digital Festival 2026 main hall",
+        objectPosition: "center 58%"
+      },
+      {
+        src: "sulam_2.JPG",
+        alt: "Hariz Rafie leading a live interactive STEM demonstration during Kedah Digital Festival 2026",
+        caption: "On-stage STEM showcase with Penang Science Cluster",
+        objectPosition: "center 28%"
+      }
+    ],
     highlights: [
       "Led the entire course cohort in orchestrating a state-level technology festival.",
       "Partnered directly with Penang Science Cluster (PSC) as the primary organizing body.",
