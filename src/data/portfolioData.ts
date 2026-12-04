@@ -169,7 +169,7 @@ export const PROJECTS: Project[] = [
     category: "Enterprise & NLP",
     status: "Hackathon Project",
     timeline: "2026",
-    context: "Deriv AI Hackathon 2026 | Team 076 (Private Repository)",
+    context: "Deriv AI Hackathon 2026 | Team 076",
     problem: "Cross-border HR operations across Malaysia, Singapore, and Hong Kong face complex, shifting labor laws and cumbersome document generation cycles.",
     architecture: [
       "Built a RAG assistant using LangChain and LangGraph paired with Gemini 2.5 Flash and HuggingFace BGE embeddings in ChromaDB.",
@@ -187,9 +187,13 @@ export const PROJECTS: Project[] = [
       { label: "Validation", value: "Pydantic + Prisma", detail: "Type-Safe Generation" }
     ],
     tags: ["LangChain", "LangGraph", "Gemini 2.5 Flash", "RAG", "ChromaDB", "FastAPI", "Next.js", "PostgreSQL"],
-    isPrivate: true,
-    privateReason: "Deriv AI Hackathon Team 076 private repository; architecture available for technical interview review.",
-    featured: false
+    isPrivate: false,
+    privateReason: "Deriv AI Hackathon Team 076 repository; architecture available for technical interview review.",
+    featured: false,
+    githubUrl: "https://github.com/JSLee0920/deriv-ai-hackathon-hr",
+    image: "aetherhr.png",
+    imageAlt: "AI Assistant page of AetherHR system.",
+    imageCaption: "The AI Assistant page of AetherHR that may help with HR questions."
   },
   {
     id: "genetic-sentiment",
@@ -220,7 +224,9 @@ export const PROJECTS: Project[] = [
       { label: "Genetic Algorithm Repo", url: "https://github.com/RizFie/genetic_algorithm" },
       { label: "Grab NLP Sentiment Repo", url: "https://github.com/RizFie/Grab-App-Sentiment-Analysis" }
     ],
-    featured: false
+    featured: false,
+    image: "rapidminergrab.png",
+    imageCaption: "RapidMiner/Altair AI Studio Sentiment Analysis Workflow for Grab App from PlayStore."
   },
   {
     id: "whatsapp-rag",
@@ -248,7 +254,9 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["n8n", "RAG", "OpenAI Embeddings", "WhatsApp API", "Workflow Automation", "Airtable"],
     featured: false,
-    githubUrl: "https://github.com/RizFie/n8n-WhatsApp-Enterprise-RAG-AI-Agent"
+    githubUrl: "https://github.com/RizFie/n8n-WhatsApp-Enterprise-RAG-AI-Agent",
+    image: "whatsapprag.png",
+    imageCaption: "n8n workflow for Whatsapp RAG AI Agent."
   }
 ];
 
@@ -372,7 +380,8 @@ export const SKILL_CATEGORIES = [
       "Git & GitHub",
       "Linux / Bash CLI",
       "Scikit-learn",
-      "AI-Assisted Dev Tools (GitHub Copilot)"
+      "AI-Assisted Dev Tools (GitHub Copilot)",
+      "Tableau"
     ]
   }
 ];
