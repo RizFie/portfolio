@@ -193,7 +193,8 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/JSLee0920/deriv-ai-hackathon-hr",
     image: "aetherhr.png",
     imageAlt: "AI Assistant page of AetherHR system.",
-    imageCaption: "The AI Assistant page of AetherHR that may help with HR questions."
+    imageCaption: "The AI Assistant page of AetherHR that may help with HR questions.",
+    imageTheme: "dark"
   },
   {
     id: "genetic-sentiment",
@@ -226,7 +227,8 @@ export const PROJECTS: Project[] = [
     ],
     featured: false,
     image: "rapidminergrab.png",
-    imageCaption: "RapidMiner/Altair AI Studio Sentiment Analysis Workflow for Grab App from PlayStore."
+    imageCaption: "RapidMiner/Altair AI Studio Sentiment Analysis Workflow for Grab App from PlayStore.",
+    imageTheme: "dark"
   },
   {
     id: "whatsapp-rag",
@@ -256,7 +258,8 @@ export const PROJECTS: Project[] = [
     featured: false,
     githubUrl: "https://github.com/RizFie/n8n-WhatsApp-Enterprise-RAG-AI-Agent",
     image: "whatsapprag.png",
-    imageCaption: "n8n workflow for Whatsapp RAG AI Agent."
+    imageCaption: "n8n workflow for Whatsapp RAG AI Agent.",
+    imageTheme: "light"
   }
 ];
 
